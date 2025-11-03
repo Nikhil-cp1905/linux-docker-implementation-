@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Red Hat Enterprise Linux — Elegant Landing</title>
+  <meta name="description" content="Red Hat Enterprise Linux — secure, stable, enterprise-grade Linux for cloud, containers and mission-critical systems." />
+
+  <!-- Google Font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --rhel-red:#cc0000; /* brand-like red */
+      --bg:#0f1720; /* deep slate */
+      --panel:#0b1220;
+      --muted:#9aa6b2;
+      --glass: rgba(255,255,255,0.04);
+      --accent:#ff4d4d;
+      --radius:14px;
+      --container:1100px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color-scheme: dark;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg) 0%, #071019 100%);color:#e6eef6}
+    img{max-width:100%;height:auto}
+
+    /* Page layout */
+    .wrap{max-width:var(--container);margin:48px auto;padding:32px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--rhel-red),#e53935);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 28px rgba(0,0,0,0.6)}
+    .logo svg{width:30px;height:30px;filter:drop-shadow(0 6px 16px rgba(204,0,0,0.24))}
+    .brand h1{font-size:18px;margin:0;font-weight:700;letter-spacing:0.2px}
+    .brand p{margin:0;font-size:13px;color:var(--muted)}
+
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    nav a.cta{background:linear-gradient(90deg,var(--rhel-red),var(--accent));padding:10px 14px;border-radius:10px;color:white}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;margin-top:28px;align-items:center}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:28px;border-radius:var(--radius);box-shadow:0 8px 40px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .eyebrow{display:inline-block;background:var(--glass);padding:6px 10px;border-radius:999px;font-size:13px;color:var(--muted);margin-bottom:14px}
+    h2{margin:8px 0 14px;font-size:30px;line-height:1.06}
+    p.lead{color:var(--muted);margin:0 0 22px}
+
+    .kpis{display:flex;gap:12px;margin-top:18px}
+    .kpi{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:12px;min-width:120px;text-align:center}
+    .kpi h3{margin:0;font-size:18px}
+    .kpi p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    /* Right column: screenshot / terminal */
+    .screenshot{background:linear-gradient(180deg,#071526 0%, #04202b 100%);border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.03);box-shadow:inset 0 1px 0 rgba(255,255,255,0.02)}
+    .mock-terminal{background:#06131a;border-radius:8px;padding:18px;font-family:monospace;font-size:13px;color:#d7eef8;line-height:1.6}
+    .terminal-line{opacity:0.95}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-weight:700;color:var(--muted);font-size:12px}
+
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+    .feature{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:12px;min-height:140px;border:1px solid rgba(255,255,255,0.02)}
+    .feature h4{margin:0 0 8px}
+    .feature p{margin:0;color:var(--muted);font-size:14px}
+
+    /* CTA strip */
+    .cta-strip{margin-top:32px;background:linear-gradient(90deg,rgba(204,0,0,0.06),transparent);padding:20px;border-radius:12px;display:flex;align-items:center;justify-content:space-between}
+    .cta-left h3{margin:0 0 6px}
+    .btn{display:inline-block;padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none}
+    .btn-primary{background:linear-gradient(90deg,var(--rhel-red),var(--accent));color:white}
+    .btn-ghost{border:1px solid rgba(255,255,255,0.06);color:var(--muted);background:transparent}
+
+    /* Footer */
+    footer{margin-top:44px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.03);display:flex;justify-content:space-between;align-items:center}
+    footer p{margin:0;color:var(--muted)}
+
+    /* Responsiveness */
+    @media (max-width:1000px){.hero{grid-template-columns:1fr}.features{grid-template-columns:repeat(2,1fr)}.wrap{padding:18px}}
+    @media (max-width:640px){.features{grid-template-columns:1fr}.nav-right{display:none}.brand h1{font-size:16px}.hero{gap:18px}}
+
+    /* subtle shining animation */
+    .logo::after{content:"";position:absolute;width:60px;height:60px;border-radius:10px;opacity:0.06;filter:blur(14px);background:linear-gradient(90deg,rgba(255,255,255,0.2),transparent);transform:translate(-10px,-10px)}
+
+    /* small utility */
+    .muted{color:var(--muted)}
+    code.shell{background:rgba(255,255,255,0.02);padding:6px 8px;border-radius:6px;color:#dbeefb}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand" style="position:relative">
+        <div class="logo" aria-hidden="true">
+          <!-- abstract 'hat' mark -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 12c0-3 6-8 9-8s9 5 9 8v1H3v-1z" fill="#fff" opacity="0.92"/>
+            <rect x="1" y="13" width="22" height="6" rx="2" fill="#ffffff" opacity="0.06"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Red Hat Enterprise Linux</h1>
+          <p class="muted">Stable, secure, and certified for the enterprise</p>
+        </div>
+      </div>
+
+      <nav class="nav-right">
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#downloads">Downloads</a>
+        <a class="cta" href="#get-started">Get RHEL</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <span class="eyebrow">Enterprise Linux • Trusted</span>
+          <h2>Built for mission-critical systems — secure, compliant, and container-ready.</h2>
+          <p class="lead">Red Hat Enterprise Linux (RHEL) delivers a stable foundation for cloud platforms, virtual machines, edge devices and containers with long-term support and certified ecosystem integrations.</p>
+
+          <div style="display:flex;gap:12px;align-items:center">
+            <a class="btn btn-primary" href="#get-started">Download evaluation</a>
+            <a class="btn btn-ghost" href="#docs" style="margin-left:8px">Read docs</a>
+          </div>
+
+          <div class="kpis" aria-hidden>
+            <div class="kpi">
+              <h3>10+ yrs</h3>
+              <p>Extended lifecycle</p>
+            </div>
+            <div class="kpi">
+              <h3>99.99%</h3>
+              <p>Uptime options</p>
+            </div>
+            <div class="kpi">
+              <h3>Certified</h3>
+              <p>ISV & cloud providers</p>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;color:var(--muted);font-size:13px">
+            <strong>Use cases:</strong> Hybrid cloud · Containers & OpenShift · Security & compliance · Edge deployments
+          </div>
+        </div>
+
+        <aside class="screenshot">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+            <div>
+              <div class="badge">RHEL 9</div>
+              <div style="font-weight:700;margin-top:8px">Secure, composable OS</div>
+            </div>
+            <div style="font-size:13px;color:var(--muted)">Updated: Nov 2025</div>
+          </div>
+
+          <div class="mock-terminal" role="region" aria-label="Example terminal commands">
+            <div class="terminal-line">$ sudo subscription-manager register --username &lt;user&gt;</div>
+            <div class="terminal-line">$ sudo dnf update -y</div>
+            <div class="terminal-line">$ sudo dnf install podman -y</div>
+            <div style="margin-top:8px;color:var(--muted);font-size:13px">Run a container:</div>
+            <div class="terminal-line">$ podman run --rm -it registry.redhat.io/ubi8/ubi:latest bash</div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="features" class="features" aria-label="Key features">
+        <div class="feature">
+          <h4>Security-first</h4>
+          <p>SELinux by default, timely security backports, certified FIPS & Common Criteria offerings, and integrated compliance tooling make RHEL ideal for high-security environments.</p>
+        </div>
+        <div class="feature">
+          <h4>Stable lifecycle</h4>
+          <p>Long-term support releases with predictable maintenance windows and extended update streams let you standardize across teams and infrastructure.</p>
+        </div>
+        <div class="feature">
+          <h4>Cloud & Edge ready</h4>
+          <p>Optimized images for major clouds, minimal footprints for edge devices, and seamless integration with Red Hat OpenShift and cloud-native tooling.</p>
+        </div>
+        <div class="feature">
+          <h4>Container-native</h4>
+          <p>Certified container images and tools (Podman, Buildah) enable secure, rootless container workflows without Docker daemon dependencies.</p>
+        </div>
+        <div class="feature">
+          <h4>Enterprise ecosystem</h4>
+          <p>Thousands of certified ISV applications, drivers, and hardware partners validated to run on RHEL for production workloads.</p>
+        </div>
+        <div class="feature">
+          <h4>Support & services</h4>
+          <p>Commercial support, migration assistance, training, and consulting services help teams move to production with confidence.</p>
+        </div>
+      </section>
+
+      <section class="cta-strip">
+        <div class="cta-left">
+          <h3>Try RHEL — free evaluation</h3>
+          <p class="muted" style="margin:6px 0 0">Get a time-limited evaluation, developer subscriptions, and simple migration guidance to move forward.</p>
+        </div>
+        <div>
+          <a class="btn btn-primary" href="#downloads" style="margin-right:10px">Start evaluation</a>
+          <a class="btn btn-ghost" href="#contact">Contact sales</a>
+        </div>
+      </section>
+
+      <section style="margin-top:30px;display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start">
+        <div class="hero-card" id="about">
+          <h3>About Red Hat Enterprise Linux</h3>
+          <p class="muted">RHEL is designed for enterprise IT. It focuses on stability for critical systems while delivering modern capabilities for cloud-native workloads. RHEL releases provide backported security fixes and a stable ABI for certified applications.</p>
+
+          <ul style="margin-top:12px;color:var(--muted)">
+            <li>Secure kernel & reproducible builds</li>
+            <li>Subscription-based access to certified binaries and updates</li>
+            <li>Extensive partner & cloud provider certifications</li>
+          </ul>
+        </div>
+
+        <aside class="hero-card" id="downloads">
+          <h4 style="margin-top:0">Downloads & quick links</h4>
+          <p class="muted">Choose an image or subscription that fits your deployment.</p>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+            <a class="btn btn-primary" href="#">RHEL 9 (x86_64) — Get image</a>
+            <a class="btn btn-ghost" href="#">Developer subscription</a>
+            <a class="btn btn-ghost" href="#">Docs & release notes</a>
+          </div>
+        </aside>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>© <strong>Red Hat Enterprise Linux</strong> · Designed demo page — not an official Red Hat site.</p>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a class="muted" href="#privacy">Privacy</a>
+        <a class="muted" href="#terms">Terms</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
+
